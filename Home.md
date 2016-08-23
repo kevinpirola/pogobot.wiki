@@ -9,6 +9,6 @@ This project should not be used to play pokemon go against other players or to c
 
 ## Modules
 
-[[Web Application - Useful Tools|webapp]]
-[[Rest Services|rest]]
-[[The Bot|bot]]
+[[Web Application - Useful Tools|webapp]]  
+[[Rest Services|rest]]  
+[[The Bot|bot]]  
