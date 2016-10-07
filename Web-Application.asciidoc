@@ -18,14 +18,30 @@ Next version vill feature the data about the pokemons inside, which ones, what s
 
 == Installation
 
-This project is generated with https://github.com/yeoman/generator-angular[yo angular generator]
+This project is scaffholded with https://github.com/yeoman/generator-angular[yo angular generator]
 version 0.14.0. And feature Grunt, Bower, Npm, Karma and Jasmine.
 
-To set up the environment you need to fulfill few requirements.
+Starting with version 0.7 we moved all the development environment and the production in a Docker container, everything can be prepared simply building the Docker image using a very simple Makefile.
+
+If you don't want to use Docker you will have to fulfill few requirements.
+
+== Install using Docker
+
+This section will cover the installation of a development and production environment using the powerful Docker.
+First of all you will need to install Docker and Docker-compose on your machine. Please refer to the official documentation to do it the correct way. Docker is cross-platform so it runs in Windows, Mac and almost all Linux operative systems. You can find the official guide at https://docs.docker.com/engine/installation/[Docker official site].
+
+Once you have the Docker service running you can use one of the commands available in the Makefile to prepare and work with the code. Here is a list of the available commands, each command should be called as
+----
+make <command>
+----
+
+*build* create the Docker image, downloading the dependencies (if needed or taking them from the cache when not changed), running the steps needed to have a fully working environment.
+
+*debug* start a local web server (in the Docker container) that is synchronized with your local files. You will have access to the console (read only) to log errors.
 
 === NodeJS
 
-One above the other is NodeJS that is the 'deus ex machina' of the project that is used with its package manager to manage the project.
+One above the other is NodeJS that is the 'deus ex machina' of the project that is used with its package manager  (npm) to manage the project.
 
 To install NodeJS (on ubuntu) you have to run:
 ----
@@ -52,7 +68,7 @@ Once you have node up and running you can proceed with the next step.
 
 === Grunt and Bower
 
-Two other tools used are Grunt and Bower, that you can install using npm.
+Two other tools used are Grunt and Bower, that you can install using npm. Grunt is used as task runner to automate the development, test and build of the application while Bower is used to manage the dependencies.
 
 ----
 sudo npm install -g bower grunt-cli
@@ -60,7 +76,7 @@ sudo npm install -g bower grunt-cli
 
 The -g option is used to install them globally.
 
-Verify the correct installation running
+Verify the correct installation of them running
 ----
 grunt --version && bower -v
 ----
@@ -77,7 +93,7 @@ Another tool used in the project is the pre-processor sass. In order to have it 
 
 Sass will run side by side with compass, both on top of ruby.
 
-You will need to install ruby running
+You will need to install ruby (if you haven't already did) running
 ----
 sudo apt-get install ruby-full
 ----
@@ -88,7 +104,7 @@ sudo gem install sass
 sudo gem install compass
 ----
 
-We noticed that in some systems you will need to install also python.
+We noticed that in some systems you will need to install also python and/or ruby-gems.
 
 === Install the dependencies
 
@@ -97,11 +113,11 @@ To install the dependencies run
 npm install && bower install
 ----
 
-This may take a while but, once finished, will create two folder: 'node_modules' and 'bower_components' filled with the needed files of dependencies.
+This may take a while but, once finished, it will create two folder: 'node_modules' and 'bower_components' filled with the needed files of dependencies.
 
 === Run a server
 
-Grunt is powerful and allows you to run a quick server that will handle your files.
+Grunt is powerful and allows you to run a quick server that will handle your files. The server will be run on port 9000.
 
 ----
 grunt serve
@@ -115,4 +131,4 @@ If you want you can create a distribution version of the webapp, that will be co
 grunt build
 ----
 
-that will create a dist/ folder sister of the app/ folder. You will be able then to run them in a server.
+that will create a dist/ folder sister of the app/ folder. You will be able then to run them in a server (for example using a npm simplehttpserver).
